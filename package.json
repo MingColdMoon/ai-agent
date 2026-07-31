@@ -5,19 +5,30 @@
   "main": "index.js",
   "scripts": {
     "dev": "pnpx @langchain/langgraph-cli dev",
-    "test": "pnpx tsx test/agent-test.mts"
+    "test": "pnpx tsx test/agent-test.mts",
+    "RAG": "pnpx tsx RAG/index.mts"
   },
-  "keywords": ["ai", "agent"],
+  "keywords": [
+    "ai",
+    "agent"
+  ],
   "author": "lengyue",
   "license": "ISC",
   "type": "module",
   "dependencies": {
+    "@langchain/classic": "^1.0.40",
     "@langchain/community": "^1.1.29",
     "@langchain/core": "^1.2.3",
     "@langchain/deepseek": "^1.1.5",
     "@langchain/langgraph": "^1.4.8",
+    "@langchain/openai": "^1.5.5",
     "@langchain/tavily": "^1.2.0",
+    "@langchain/textsplitters": "^1.0.1",
+    "cheerio": "^1.2.0",
     "dotenv": "^17.4.2",
-    "langsmith": "^0.8.7"
+    "langchain": "^1.5.4",
+    "langsmith": "^0.8.7",
+    "zod": "^4.4.3",
+    "zod-to-json-schema": "^3.25.2"
   }
 }

@@ -6,6 +6,7 @@ LangChain
 LangSmith
 LangSmith-Cli
 Tavily
+RAG
 
 ## 安装依赖
 ```shell
@@ -20,4 +21,9 @@ pnpm dev
 ## 测试用例
 ```shell
 pnpm test
+```
+
+## RAG检索
+```shell
+pnpm RAG
 ```
