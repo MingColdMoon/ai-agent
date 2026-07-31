@@ -3,9 +3,26 @@ import { TavilySearch } from "@langchain/tavily";
 import { ChatDeepSeek } from "@langchain/deepseek";
 import { MemorySaver, StateGraph, MessagesAnnotation, START } from "@langchain/langgraph";
 import { ToolNode, toolsCondition } from "@langchain/langgraph/prebuilt";
+import { DynamicTool } from "@langchain/core/tools";
+
+// 获取当前日期用于矫正AI问答的时间
+const getCurrentDate = new DynamicTool({
+    name: "get_current_date",
+    description: "获取当前日期。当用户询问\"今天\"、\"当前\"、\"现在\"等涉及时间的问题时，调用此工具获取准确的当前日期。",
+    func: async () => {
+        const now = new Date();
+        const year = now.getFullYear();
+        const month = String(now.getMonth() + 1).padStart(2, '0');
+        const day = String(now.getDate()).padStart(2, '0');
+        const weekdays = ['星期日', '星期一', '星期二', '星期三', '星期四', '星期五', '星期六'];
+        const weekday = weekdays[now.getDay()];
+        return `今天是 ${year}年${month}月${day}日 ${weekday}`;
+    },
+});
 
 // 定义智能体（Agent）要使用的工具
-const agentTools = [new TavilySearch({ maxResults: 3 })];
+const agentTools = [getCurrentDate, new TavilySearch({ maxResults: 3 })];
+
 // 将工具绑定到模型上，以便模型知道它可以调用这些工具
 const agentModel = new ChatDeepSeek({ temperature: 0, model: "deepseek-v4-flash" }).bindTools(agentTools);
 

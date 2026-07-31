@@ -4,10 +4,11 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "dev": "pnpx @langchain/langgraph-cli dev",
+    "test": "pnpx tsx test/agent-test.mts"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": ["ai", "agent"],
+  "author": "lengyue",
   "license": "ISC",
   "type": "module",
   "dependencies": {
@@ -16,6 +17,7 @@
     "@langchain/deepseek": "^1.1.5",
     "@langchain/langgraph": "^1.4.8",
     "@langchain/tavily": "^1.2.0",
-    "dotenv": "^17.4.2"
+    "dotenv": "^17.4.2",
+    "langsmith": "^0.8.7"
   }
 }

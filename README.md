@@ -1,12 +1,23 @@
 # ai-agent
-基于LangChain使用JavaScript语言进行agent开发
+基于LangChain、LangSmith使用JavaScript语言进行agent开发
 
-## 快速上手
+## 技术栈
+LangChain
+LangSmith
+LangSmith-Cli
+Tavily
+
+## 安装依赖
 ```shell
 pnpm install
 ```
 
+## 启动项目
+```shell
+pnpm dev
+```
+
 ## 测试用例
 ```shell
-pnpx tsx test/agent-test.mts
+pnpm test
 ```
